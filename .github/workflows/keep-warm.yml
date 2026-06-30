@@ -1,0 +1,17 @@
+name: keep-warm
+
+# Mantiene despierto el servidor gratis de Render llamando a su /healthz cada 10 min,
+# para que no se duerma y no haya espera de ~30 s al entrar. Repo PÚBLICO a propósito:
+# así los minutos de GitHub Actions son ilimitados. No contiene código del juego.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Despertar el faro
+        run: curl -fsS --max-time 60 https://faro-nzb8.onrender.com/healthz || true
